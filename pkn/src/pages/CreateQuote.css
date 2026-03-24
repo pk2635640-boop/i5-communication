@@ -1,0 +1,333 @@
+/* ---------- Page Layout ----------
+.quote-page {
+  max-width: 800px;
+  margin: 3rem auto;
+  background: #ffffff;
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.quote-title {
+  text-align: center;
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin-bottom: 2.5rem;
+  color: #0A2540;
+}
+
+.services-grid {
+  display: grid;
+  gap: 1.8rem;
+} */
+/* 
+.service-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f9fafb;
+  padding: 1.5rem 2rem;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+}
+
+.service-info h2 {
+  font-size: 1.4rem;
+  color: #0A2540;
+  margin-bottom: 0.3rem;
+}
+.service-info p {
+  color: #4b5563;
+  font-size: 0.95rem;
+}
+
+
+.service-inputs {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+} */
+
+/* .service-inputs input[type="number"] {
+  width: 90px;
+  padding: 0.5rem 0.6rem;
+  border: 2px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.2s ease;
+}
+.service-inputs input[type="number"]:focus {
+  outline: none;
+  border-color: #34D399; 
+}
+
+.subtotal {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #0A2540;
+}
+
+.grand-total {
+  text-align: center;
+  margin-top: 2.5rem;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #0A2540;
+} */
+
+
+/* -------------------------------
+   Design Tokens
+   ------------------------------- */
+:root {
+  --brand-green: #34d399;
+  --brand-dark:  #0a2540;
+  --text-main:   #1f2937;
+  --text-muted:  #4b5563;
+  --bg-page:     #f9fafb;
+  --bg-card:     #ffffff;
+  --border:      #e5e7eb;
+
+  --radius-md:   12px;
+  --radius-lg:   16px;
+
+  --shadow-sm:   0 2px 6px rgba(0,0,0,0.06);
+  --shadow-md:   0 6px 18px rgba(0,0,0,0.08);
+  --shadow-lg:   0 12px 28px rgba(0,0,0,0.12);
+
+  --transition-fast: 0.2s ease;
+  --transition-med:  0.35s cubic-bezier(.4,0,.2,1);
+}
+
+/* -------------------------------
+   Page Layout
+   ------------------------------- */
+body {
+  background: var(--bg-page);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+.quote-page {
+  max-width: 960px;
+  margin: 3rem auto;
+  padding: 0 1.5rem 4rem;
+}
+
+.quote-title {
+  text-align: center;
+  font-size: clamp(2rem, 5vw, 2.6rem);
+  font-weight: 700;
+  color: var(--brand-dark);
+  margin-bottom: 3rem;
+  position: relative;
+}
+.quote-title::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 4px;
+  margin: 1rem auto 0;
+  background: var(--brand-green);
+  border-radius: var(--radius-md);
+}
+
+/* -------------------------------
+   Service Grid
+   ------------------------------- */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.8rem;
+  padding: 1rem;
+}
+
+/* -------------------------------
+   Service Card
+   ------------------------------- */
+.service-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-card);
+  padding: 1.5rem 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), box-shadow var(--transition-med);
+}
+.service-card:hover,
+.service-card:focus-within {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--brand-green);
+}
+
+/* Left side: info */
+.service-info {
+  flex: 1 1 auto;
+  padding-right: 1rem;
+}
+.service-info h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  color: var(--brand-dark);
+}
+.service-info p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* Right side: inputs & subtotal */
+.service-inputs {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 150px;
+  justify-content: flex-end;
+}
+
+.service-inputs input[type="text"] {
+  width: 90px;
+  padding: 0.5rem 0.6rem;
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: center;
+  color: var(--text-main);
+  background: var(--bg-page);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.service-inputs input[type="text"]:focus {
+  outline: none;
+  border-color: var(--brand-green);
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.3);
+}
+
+.subtotal {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--brand-dark);
+  white-space: nowrap;
+}
+
+/* -------------------------------
+   Grand Total
+   ------------------------------- */
+.grand-total {
+  text-align: center;
+  margin-top: 3rem;
+  padding: 1.5rem;
+  background: var(--bg-card);
+  border: 2px solid var(--brand-green);
+  border-radius: var(--radius-lg);
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 700;
+  color: var(--brand-dark);
+  box-shadow: var(--shadow-md);
+}
+
+/* -------------------------------
+   Responsive tweaks
+   ------------------------------- */
+@media (max-width: 480px) {
+  .service-card {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    gap: 1rem;
+  }
+  .service-inputs {
+    justify-content: center;
+  }
+}
+.quote-page {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+  font-family: Arial, sans-serif;
+}
+
+.quote-title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.service-card {
+  background-color: #f8f8f8;
+  padding: 16px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.service-info h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.service-info p {
+  margin: 4px 0 10px;
+  color: #555;
+}
+
+.service-inputs {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.service-inputs input {
+  width: 60px;
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  text-align: right;
+}
+
+.subtotal {
+  font-weight: bold;
+}
+
+.grand-total {
+  font-size: 1.3rem;
+  margin-top: 20px;
+  text-align: center;
+}
+
+/* Payment button styling */
+.payment-btn {
+  background-color: #3399cc;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 1rem;
+  margin: 20px auto;
+  display: block;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  transition: all 0.2s ease-in-out;
+}
+
+.payment-btn:hover {
+  background-color: #0077b3;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 10px rgba(0,0,0,0.15);
+}
